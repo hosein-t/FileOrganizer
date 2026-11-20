@@ -1,4 +1,5 @@
 from customtkinter import CTkButton
+from CTkMessagebox import CTkMessagebox
 
 
 
@@ -31,3 +32,33 @@ class CreateWidgets:
             command=command
         )
         button.place(x=x, y=y)
+
+    def create_messagebox(self):
+        msg = CTkMessagebox(
+            master=self.master,
+            title="Important Notice",
+            message=(
+                "   Before using this application, please read\n"
+                "   the 'How It Works?' section carefully.\n\n"
+                "   Incorrect usage may result in files being\n"
+                "   moved incorrectly or important data\n"
+                "   being lost."
+            ),
+            icon="warning",
+            option_1="I'll Go Read It",
+            option_2="I'm Ready — Let's Start!",
+            button_color="#123A83",
+            button_hover_color="#1C50A5",
+            button_text_color="#FFFFFF",
+            corner_radius=12,
+            border_width=1,
+            border_color="#3979D6",
+            width=505,
+            height=220,
+            font=("Segoe UI", 13),
+            header=False
+        )
+
+        if msg.get == "I'll Go Read It":
+            return False
+        return True
