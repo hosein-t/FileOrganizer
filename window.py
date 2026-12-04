@@ -15,6 +15,7 @@ class CreateWindow:
     def create_window(self):
         self.root = CTk()
         self.root.title("File Organizer")
+        self.root.iconbitmap(get_asset("icon.ico"))
         self.root.resizable(width=False, height=False)
 
         x = (self.root.winfo_screenwidth() - 640) // 2
