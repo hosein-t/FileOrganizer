@@ -1,4 +1,5 @@
 import os
+import sys
 
 
 
@@ -8,8 +9,13 @@ def file_organizer():
         if os.path.isfile(os.path.join(".", file))
     ]
 
+    if getattr(sys, "frozen", False):
+        filename = os.path.basename(sys.executable)
+    else:
+        filename = os.path.basename(__file__)
+
     for file in files:
-        if file == os.path.basename(os.path.abspath(__file__)):
+        if file == filename:
             continue
 
         if len(file.split(".")) == 1:

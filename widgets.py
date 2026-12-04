@@ -86,9 +86,9 @@ class CreateWidgets:
             header=False
         )
 
-        if msg.get() == "I'll Go Read It":
-            return False
-        return True
+        if msg.get() == "I'm Ready — Let's Start!":
+            return True
+        return False
 
     def animate_in(self, frame, video, step=0):
         duration = 350

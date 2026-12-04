@@ -1,4 +1,4 @@
-import random
+from random import choice
 
 
 
@@ -17,12 +17,8 @@ file_extensions = [
 ]
 
 def create_sample_files(count):
-    duplicate_file = 1
+    for i in range(1, count + 1):
+        name_file = f"sample-{i}{choice(file_extensions)}"
 
-    for _ in range(count):
-        name_file = f"sample-{duplicate_file}{random.choice(file_extensions)}"
-
-        duplicate_file += 1
-
-        with open(name_file, "w", encoding="utf-8"):
-            continue
+        with open(name_file, "w"):
+            pass
